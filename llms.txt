@@ -9,7 +9,7 @@
 - Approach: zero to measured — discovery, build, instrument, decide.
 
 ## Systems
-- CAFE.PLATFORM (built and deployed · paused since 2026) — staff-competition & BI platform built for an independent Tel Aviv café: live sales competitions on the bar iPad tied to real inventory so expiring stock sells first, owner dashboards on live POS telemetry. Releases ship behind a validation gate: measurable sales lift and expiry-waste reduction over a six-week window decide validate / pivot / kill. Python · FastAPI · PostgreSQL · React · Docker.
+- CAFE.PLATFORM (operational in 2026) — staff-competition & BI platform built for an independent Tel Aviv café: live sales competitions on the bar iPad tied to real inventory so expiring stock sells first, owner dashboards on live POS telemetry. Releases ship behind a validation gate: measurable sales lift and expiry-waste reduction over a six-week window decide validate / pivot / kill. Python · FastAPI · PostgreSQL · React · Docker.
 - WHATSAPP.BOT (running 24/7 · home server) — an assistant that answers WhatsApp in my voice: voice-matched drafting from chat history with an approval dashboard, commitment detection into Google Tasks/Calendar. Drafts approved without edits >70%. TypeScript · Baileys · Gemini · React 19 · SQLite.
 - TANK.SENSOR (deployed · kitchen counter) — the espresso machine that texts me: capacitive sensor + ESP32 + Telegram alerts when the tank runs empty. Zero false alarms in 30 days. C++ · ESP32 · PlatformIO.
 
