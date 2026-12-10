@@ -2,60 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Source of og.png (the link-preview card). Render: headless Chrome, 1200x630, see README note in docs/.
+     The map is the site's real topology (NODES / EDGES in index.html), redrawn as a high-contrast
+     line schematic so it survives a 300-550 px preview. Keep it in step with the live map. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#101216; --bg-deep:#0B0D10; --line:#262B35; --tx:#E9E7E1;
-    --tx-mute:#6F6E68; --amber:#F5A623; --green:#5BC97C;
+    --bg:#101216; --line:#262B35; --tx:#E9E7E1; --tx-soft:#ABA89F;
+    --amber:#F5A623; --trace:#9DB0B6;
     --sans:'Archivo',sans-serif; --mono:'Spline Sans Mono',monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{width:1200px;height:630px;}
-  .card{
-    width:1200px;height:630px;position:relative;overflow:hidden;
-    background:
-      radial-gradient(1100px 520px at 72% -12%, #1A1F29 0%, transparent 60%),
-      var(--bg);
-    padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between;
-    color:var(--tx);
-  }
+  .card{width:1200px;height:630px;position:relative;overflow:hidden;background:var(--bg);color:var(--tx);}
   .card::before{
     content:'';position:absolute;inset:0;
     background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:34px 34px;opacity:.5;mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+    background-size:34px 34px;opacity:.35;mask-image:linear-gradient(90deg,transparent 40%,#000 62%);
   }
-  .row{position:relative;z-index:1;}
-  .top{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-weight:600;font-size:21px;letter-spacing:.12em;}
-  .top .sys{color:var(--tx);} .top .dot{color:var(--amber);}
-  .top .stat{color:var(--green);display:inline-flex;align-items:center;gap:9px;}
-  .top .led{width:11px;height:11px;border-radius:50%;background:var(--green);display:inline-block;}
-  .head{font-family:var(--sans);font-weight:800;line-height:.98;letter-spacing:-.01em;text-transform:uppercase;}
-  .head .l1{font-size:92px;color:var(--tx);}
-  .head .l2{font-size:92px;color:var(--amber);}
-  .head .l3{font-size:50px;color:var(--tx);margin-top:14px;letter-spacing:.005em;}
-  .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;}
-  .foot .who{font-family:var(--sans);font-size:22px;font-weight:700;line-height:1.3;}
-  .foot .who .real{color:var(--tx-mute);font-weight:600;}
-  .foot .url{font-family:var(--mono);font-weight:600;font-size:22px;letter-spacing:.08em;color:var(--amber);margin-top:12px;}
-  .foot .tag{font-family:var(--mono);font-size:17px;letter-spacing:.1em;color:var(--tx-mute);text-transform:uppercase;text-align:right;white-space:nowrap;flex:0 0 auto;}
+  .map{position:absolute;inset:0;transform:translateY(22px);}
+  .tr path{fill:none;stroke:var(--trace);stroke-width:2.5;stroke-linejoin:round;}
+  .j{fill:var(--trace);}
+  .n{fill:var(--bg);stroke:var(--trace);stroke-width:2.5;}
+  .n.hub{stroke:var(--tx);stroke-width:3;}
+  .t{font:600 9px var(--mono);letter-spacing:0;fill:var(--tx-soft);}
+  .t.hubt{font-size:12.5px;fill:var(--tx);}
+  .t.sub{font-size:10.5px;}
+  .txt{position:absolute;left:80px;top:0;bottom:0;width:500px;display:flex;flex-direction:column;justify-content:center;gap:22px;}
+  .name{font:800 64px/1.0 var(--sans);letter-spacing:-.01em;}
+  .role{font:600 30px/1.2 var(--sans);color:var(--tx-soft);}
+  .line{font:500 26px/1.35 var(--sans);color:var(--tx-soft);max-width:470px;}
+  .url{font:600 24px/1 var(--mono);color:var(--amber);letter-spacing:.06em;}
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="row top"><span class="sys">YUVAL<span class="dot">.</span>SYS</span><span class="stat"><span class="led"></span>ALL SYSTEMS NOMINAL</span></div>
-    <div class="row head">
-      <div class="l1">I build products</div>
-      <div class="l2">like infrastructure:</div>
-      <div class="l3">Shipped, monitored, measured.</div>
-    </div>
-    <div class="row foot">
-      <div>
-        <div class="who">Yuval Cohen Rappaport — Product Manager. <span class="real">Everything on the map is real.</span></div>
-        <div class="url">YCRAPPS.COM</div>
-      </div>
-      <div class="tag">Live system map · Tel Aviv</div>
+    <svg class="map" viewBox="0 0 1200 630" width="1200" height="630" aria-hidden="true">
+  <g class="tr"><path d="M724,120 H834 V224"/><path d="M724,235 H814"/><path d="M724,350 H762 V292 H814"/><path d="M724,465 H742 V278 H814"/><path d="M1036,120 H926 V224"/><path d="M1036,235 H946"/><path d="M1036,350 H998 V292 H946"/><path d="M1036,465 H1018 V278 H946"/><path d="M852,300 V372 H808 V443"/><path d="M856,465 H904"/></g>
+  <g><circle class="j" cx="834" cy="224" r="3"/><circle class="j" cx="926" cy="224" r="3"/><circle class="j" cx="814" cy="235" r="3"/><circle class="j" cx="946" cy="235" r="3"/><circle class="j" cx="814" cy="278" r="3"/><circle class="j" cx="814" cy="292" r="3"/><circle class="j" cx="946" cy="278" r="3"/><circle class="j" cx="946" cy="292" r="3"/><circle class="j" cx="852" cy="300" r="3"/><circle class="j" cx="808" cy="443" r="3"/><circle class="j" cx="856" cy="465" r="3"/><circle class="j" cx="904" cy="465" r="3"/></g>
+  <g><rect class="n" x="620" y="98.0" width="104" height="44" rx="3"/><circle cx="633" cy="120.0" r="5" fill="#F5A623"/><text class="t" x="644" y="123.5">DEV MACHINE</text>
+    <rect class="n" x="620" y="213.0" width="104" height="44" rx="3"/><circle cx="633" cy="235.0" r="5" fill="#5BC97C"/><text class="t" x="644" y="238.5">TANK SENSOR</text>
+    <rect class="n" x="620" y="328.0" width="104" height="44" rx="3"/><circle cx="633" cy="350.0" r="5" fill="#5BC97C"/><text class="t" x="644" y="353.5">PLANT SENSORS</text>
+    <rect class="n" x="620" y="443.0" width="104" height="44" rx="3"/><circle cx="633" cy="465.0" r="5" fill="#F5A623"/><text class="t" x="644" y="468.5">3D PRINTER</text>
+    <rect class="n" x="1036" y="98.0" width="114" height="44" rx="3"/><circle cx="1049" cy="120.0" r="5" fill="#5BC97C"/><text class="t" x="1060" y="123.5">WHATSAPP BOT</text>
+    <rect class="n" x="1036" y="213.0" width="114" height="44" rx="3"/><circle cx="1049" cy="235.0" r="5" fill="#5BC97C"/><text class="t" x="1060" y="238.5">CAFÉ PLATFORM</text>
+    <rect class="n" x="1036" y="328.0" width="114" height="44" rx="3"/><circle cx="1049" cy="350.0" r="5" fill="#F5A623"/><text class="t" x="1060" y="353.5">JOB PIPELINE</text>
+    <rect class="n" x="1036" y="443.0" width="114" height="44" rx="3"/><circle cx="1049" cy="465.0" r="5" fill="#5BC97C"/><text class="t" x="1060" y="468.5">TELEGRAM OPS</text>
+    <rect class="n hub" x="814" y="224" width="132" height="76" rx="3"/><circle cx="827" cy="240" r="6" fill="#5BC97C"/><text class="t hubt" x="840" y="245">HOME SERVER</text><text class="t sub" x="827" y="272">TLV · always on</text>
+    <rect class="n" x="760" y="443" width="96" height="44" rx="3"/><circle cx="773" cy="465.0" r="5" fill="#5BC97C"/><text class="t" x="784" y="468.5">CF EDGE</text>
+    <rect class="n" x="904" y="443" width="96" height="44" rx="3"/><circle cx="917" cy="465.0" r="5" fill="#6FD3E0"/><text class="t" x="928" y="468.5">YOUR BROWSER</text></g>
+</svg>
+    <div class="txt">
+      <div class="name">Yuval Cohen<br>Rappaport</div>
+      <div class="role">Product Manager · Tel Aviv</div>
+      <div class="line">I build products like infrastructure: shipped, monitored, measured.</div>
+      <div class="url">YCRAPPS.COM</div>
     </div>
   </div>
 </body>
