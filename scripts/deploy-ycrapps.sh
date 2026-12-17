@@ -26,7 +26,13 @@ fi
 PREV_DISPLAY="${DEPLOYED:0:8}"
 echo "${LOG_PREFIX} deploying ${HEAD_SHA:0:8} (was ${PREV_DISPLAY:-none})"
 
-# 3. Atomic rsync into doc root. Excludes guard against committing junk.
+# 3. Publish tracked files only (D-495): export the commit, then mirror the export.
+#    The working directory is never the source, so an untracked file dropped into the
+#    checkout cannot go live. Excludes still keep tracked non-site folders out.
+EXPORT_DIR="$(mktemp -d)"
+trap 'rm -rf "${EXPORT_DIR}"' EXIT
+chmod 0755 "${EXPORT_DIR}"
+git archive "${HEAD_SHA}" | tar -x -C "${EXPORT_DIR}"
 sudo /usr/bin/rsync -a --delete \
   --exclude='.git' \
   --exclude='.planning' \
@@ -39,7 +45,7 @@ sudo /usr/bin/rsync -a --delete \
   --exclude='esp32_webserver' \
   --exclude='*_original.html' \
   --exclude='.DS_Store' \
-  ./ "${DEST_DIR}/"
+  "${EXPORT_DIR}/" "${DEST_DIR}/"
 
 # 4. Tighten perms in case the repo had odd modes.
 sudo find "${DEST_DIR}" -type d -exec chmod 0755 {} +
